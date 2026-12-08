@@ -1,0 +1,36 @@
+# 원본 아이디어 발표 자료
+아이디어.pptx
+*.pptx
+
+# 작업 원본 자료 (급여대장·계약서·근태 등). 가상 샘플이라도 올리지 않는다.
+작업/*/자료/
+
+# 엑셀 원본과 임시 파일
+*.xlsx
+*.xls
+*.csv
+~$*
+
+# 환경 변수·비밀번호·키
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+*secret*
+*credential*
+*password*
+*비밀번호*
+
+# Claude Code 개인 설정
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 남이 쓴 MIT 파일 (비교 결과만 올린다)
+이전실습/docs/참고/loop-operator.md

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>마감지기 대시보드</title>
+<style>
+  body { margin: 0; padding: 32px; background: #FFFFFF; color: #1F3A68;
+         font-family: "Malgun Gothic", "맑은 고딕", sans-serif; font-size: 14px; line-height: 1.5; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 32px 0 8px; border-bottom: 2px solid #1F3A68; padding-bottom: 4px; }
+  .note { margin: 0 0 4px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #1F3A68; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #1F3A68; color: #FFFFFF; }
+  .pass { font-weight: bold; }
+  .human { color: #E8792B; font-weight: bold; }
+  .num { text-align: right; }
+  .tiles { display: flex; gap: 12px; flex-wrap: wrap; }
+  .tile { border: 2px solid #1F3A68; padding: 12px 16px; min-width: 160px; }
+  .tile b { display: block; font-size: 24px; }
+  .tile.accent { border-color: #E8792B; }
+  .tile.accent b { color: #E8792B; }
+  code { font-family: "Malgun Gothic", "맑은 고딕", sans-serif; }
+</style>
+</head>
+<body>
+
+<h1>마감지기 대시보드</h1>
+<p class="note">기준일 2026-12-08 · 출처: <code>handoff/</code> 두 파일과 각 작업의 <code>검토.md</code> · 모든 샘플은 가상 자료입니다.</p>
+<p class="note">handoff 파일에 없는 작업은 "handoff 없음"으로 표시했습니다(총괄 규칙 4). 재지 않은 값은 "미측정"입니다.</p>
+
+<h2>요약</h2>
+<div class="tiles">
+  <div class="tile"><b>10</b>돌린 작업 (팀 8 · 총괄 직접 2)</div>
+  <div class="tile"><b>6</b>통과</div>
+  <div class="tile accent"><b>2</b>사람에게 넘김</div>
+  <div class="tile"><b>2</b>반려 횟수 합계</div>
+  <div class="tile accent"><b>23</b>내가 결정할 것 (decisions.md)</div>
+</div>
+
+<h2>팀별 샘플</h2>
+<table>
+  <tr><th>팀</th><th>돌린 샘플</th><th>판정</th><th class="num">회차</th><th class="num">반려 횟수</th><th>내가 결정할 것</th><th>handoff</th></tr>
+
+  <tr><td rowspan="5">급여위험-판정팀</td>
+      <td><code>작업/샘플1</code> 가상 가온, 8명</td><td class="pass">통과</td><td class="num">2</td><td class="num">1</td><td>없음</td><td>handoff 없음</td></tr>
+  <tr><td><code>작업/샘플2</code></td><td class="human">사람에게 넘김</td><td class="num">1</td><td class="num">0</td>
+      <td>원본 속 지시문 처리 · E09 누락 · E04·E06 값 충돌</td><td>handoff 없음</td></tr>
+  <tr><td><code>작업/판정팀_샘플</code> 가상 샘플A, 6명, 2026-11 귀속</td><td class="human">사람에게 넘김</td><td class="num">1</td><td class="num">0</td>
+      <td>S05 차이 칸 · 식대 가정 · 계산규칙.md</td><td>있음</td></tr>
+  <tr><td><code>작업/판정팀_카드</code> 안내 카드</td><td class="pass">통과</td><td class="num">1</td><td class="num">0</td>
+      <td>카피 안 · "~주십시오" 제목 · 크기·글자 수 · 회신 기한 · 보내기</td><td>있음</td></tr>
+  <tr><td><code>작업/판정팀_체험안내</code> 게시글·카드</td><td class="pass">통과</td><td class="num">1</td><td class="num">0</td>
+      <td>게시글 안 · 신청 방법 · 크기·로고 · 요청서 줄 · 게시</td><td>있음</td></tr>
+
+  <tr><td rowspan="3">승인요약팀</td>
+      <td><code>작업/샘플1-승인요약</code> 가상 가온</td><td class="pass">통과</td><td class="num">1</td><td class="num">0</td><td>보내기(담당자) · 결재(대표)</td><td>handoff 없음</td></tr>
+  <tr><td><code>작업/승인요약팀_샘플</code> 가상 다솜, 2026-10 귀속</td><td class="pass">통과</td><td class="num">2</td><td class="num">1</td>
+      <td>S05 결재 시점 · T1·T2 상한 · "담당자 사유" 줄 · "만든 일시"</td><td>있음</td></tr>
+  <tr><td><code>작업/승인요약_안내문</code> 결재 요청 안내문</td><td class="pass">통과</td><td class="num">1</td><td class="num">0</td>
+      <td>카피 안 · "미정"·"○○" 채우기 · 보내기</td><td>있음</td></tr>
+
+  <tr><td rowspan="2">총괄 직접 (팀 아님)</td>
+      <td><code>작업/무료체험_후킹</code> 첫 문장</td><td>미측정 (reviewer 검토 없음)</td><td class="num">미측정</td><td class="num">미측정</td><td>없음 (4번 고름 · 1·5번 버림 기록됨)</td><td>해당 없음</td></tr>
+  <tr><td><code>작업/12월마감체크리스트_후킹</code> 첫 문장</td><td>미측정 (연습, 고르지 않음)</td><td class="num">미측정</td><td class="num">미측정</td><td>없음</td><td>해당 없음</td></tr>
+</table>
+
+<h2>재지 않은 값</h2>
+<table>
+  <tr><th>항목</th><th>값</th><th>근거</th></tr>
+  <tr><td>법 기준만으로 판정되는 줄 비율 (목표 70% 이상)</td><td>미측정</td><td><code>docs/아이디어.md</code> 81행</td></tr>
+  <tr><td>담당자가 확정한 실제 오류 건수 (목표 1건 이상)</td><td>미측정</td><td><code>docs/아이디어.md</code> 81행 · 실제 고객사 자료 없음</td></tr>
+  <tr><td>판정 정확도 (담당자 확정/기각과 일치율)</td><td>미측정</td><td>확정/기각 기록이 가상 샘플뿐</td></tr>
+  <tr><td>작업 한 건 처리 시간 · 비용</td><td>미측정</td><td>기록 없음 (<code>log.md</code> 없음)</td></tr>
+  <tr><td>"낮음" 줄 표본 재판정 결과</td><td>미측정</td><td><code>조직도.md</code> 팀 표 1번</td></tr>
+</table>
+
+<p class="note" style="margin-top:24px">결정 목록과 선택지: <code>decisions.md</code></p>
+</body>
+</html>
